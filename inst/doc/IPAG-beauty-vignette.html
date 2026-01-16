@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="IPAG Package" />
+
+<meta name="date" content="2026-01-05" />
+
+<title>Teaching Evaluation Analysis with IPAG</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Teaching Evaluation Analysis with IPAG</h1>
+<h4 class="author">IPAG Package</h4>
+<h4 class="date">2026-01-05</h4>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>This vignette illustrates the use of the <strong>IPAG</strong>
+package for statistical analysis using the <code>Beauty</code> dataset.
+This dataset, from Hamermesh and Parker (2005), examines the
+relationship between university instructors’ physical attractiveness and
+their student evaluations.</p>
+<p>The IPAG package provides simple and pedagogical tools for:</p>
+<ul>
+<li>Computing confidence intervals for means and proportions</li>
+<li>Comparing means between groups</li>
+<li>Performing linear regressions with concise output</li>
+<li>Working with odds ratios</li>
+</ul>
+<p>All confidence intervals are computed at the 99% level by default,
+with the option to specify alternative confidence levels.</p>
+</div>
+<div id="loading-the-package-and-data" class="section level2">
+<h2>Loading the package and data</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(IPAG)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">data</span>(Beauty)</span></code></pre></div>
+<p>The <code>Beauty</code> dataset contains 463 observations
+corresponding to university courses. Here’s an overview of the main
+variables:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">str</span>(Beauty)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt; Classes &#39;spec_tbl_df&#39;, &#39;tbl_df&#39;, &#39;tbl&#39; and &#39;data.frame&#39;: 463 obs. of  22 variables:</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt;  $ n            : num  1 2 3 4 5 6 7 8 9 10 ...</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;  $ score        : num  4.7 4.1 3.9 4.8 4.6 4.3 2.8 4.1 3.4 4.5 ...</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;  $ rank         : chr  &quot;tenure track&quot; &quot;tenure track&quot; &quot;tenure track&quot; &quot;tenure track&quot; ...</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;  $ ethnicity    : chr  &quot;minority&quot; &quot;minority&quot; &quot;minority&quot; &quot;minority&quot; ...</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;  $ gender       : chr  &quot;female&quot; &quot;female&quot; &quot;female&quot; &quot;female&quot; ...</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;  $ language     : chr  &quot;english&quot; &quot;english&quot; &quot;english&quot; &quot;english&quot; ...</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;  $ age          : num  36 36 36 36 59 59 59 51 51 40 ...</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;  $ cls_perc_eval: num  55.8 68.8 60.8 62.6 85 ...</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;  $ cls_did_eval : num  24 86 76 77 17 35 39 55 111 40 ...</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;  $ cls_students : num  43 125 125 123 20 40 44 55 195 46 ...</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;  $ cls_level    : chr  &quot;upper&quot; &quot;upper&quot; &quot;upper&quot; &quot;upper&quot; ...</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;  $ cls_profs    : chr  &quot;single&quot; &quot;single&quot; &quot;single&quot; &quot;single&quot; ...</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;  $ cls_credits  : chr  &quot;multi credit&quot; &quot;multi credit&quot; &quot;multi credit&quot; &quot;multi credit&quot; ...</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;  $ bty_f1lower  : num  5 5 5 5 4 4 4 5 5 2 ...</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;  $ bty_f1upper  : num  7 7 7 7 4 4 4 2 2 5 ...</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt;  $ bty_f2upper  : num  6 6 6 6 2 2 2 5 5 4 ...</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;  $ bty_m1lower  : num  2 2 2 2 2 2 2 2 2 3 ...</span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt;  $ bty_m1upper  : num  4 4 4 4 3 3 3 3 3 3 ...</span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt;  $ bty_m2upper  : num  6 6 6 6 3 3 3 3 3 2 ...</span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt;  $ bty_avg      : num  5 5 5 5 3 ...</span></span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt;  $ pic_outfit   : chr  &quot;not formal&quot; &quot;not formal&quot; &quot;not formal&quot; &quot;not formal&quot; ...</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt;  $ pic_color    : chr  &quot;color&quot; &quot;color&quot; &quot;color&quot; &quot;color&quot; ...</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt;  - attr(*, &quot;spec&quot;)=List of 3</span></span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt;   ..$ cols   :List of 22</span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt;   .. ..$ n            : list()</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a><span class="co">#&gt;   .. ..$ score        : list()</span></span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt;   .. ..$ rank         : list()</span></span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt;   .. ..$ ethnicity    : list()</span></span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a><span class="co">#&gt;   .. ..$ gender       : list()</span></span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a><span class="co">#&gt;   .. ..$ language     : list()</span></span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a><span class="co">#&gt;   .. ..$ age          : list()</span></span>
+<span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-41"><a href="#cb2-41" tabindex="-1"></a><span class="co">#&gt;   .. ..$ cls_perc_eval: list()</span></span>
+<span id="cb2-42"><a href="#cb2-42" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-43"><a href="#cb2-43" tabindex="-1"></a><span class="co">#&gt;   .. ..$ cls_did_eval : list()</span></span>
+<span id="cb2-44"><a href="#cb2-44" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-45"><a href="#cb2-45" tabindex="-1"></a><span class="co">#&gt;   .. ..$ cls_students : list()</span></span>
+<span id="cb2-46"><a href="#cb2-46" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-47"><a href="#cb2-47" tabindex="-1"></a><span class="co">#&gt;   .. ..$ cls_level    : list()</span></span>
+<span id="cb2-48"><a href="#cb2-48" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-49"><a href="#cb2-49" tabindex="-1"></a><span class="co">#&gt;   .. ..$ cls_profs    : list()</span></span>
+<span id="cb2-50"><a href="#cb2-50" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-51"><a href="#cb2-51" tabindex="-1"></a><span class="co">#&gt;   .. ..$ cls_credits  : list()</span></span>
+<span id="cb2-52"><a href="#cb2-52" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-53"><a href="#cb2-53" tabindex="-1"></a><span class="co">#&gt;   .. ..$ bty_f1lower  : list()</span></span>
+<span id="cb2-54"><a href="#cb2-54" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-55"><a href="#cb2-55" tabindex="-1"></a><span class="co">#&gt;   .. ..$ bty_f1upper  : list()</span></span>
+<span id="cb2-56"><a href="#cb2-56" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-57"><a href="#cb2-57" tabindex="-1"></a><span class="co">#&gt;   .. ..$ bty_f2upper  : list()</span></span>
+<span id="cb2-58"><a href="#cb2-58" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-59"><a href="#cb2-59" tabindex="-1"></a><span class="co">#&gt;   .. ..$ bty_m1lower  : list()</span></span>
+<span id="cb2-60"><a href="#cb2-60" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-61"><a href="#cb2-61" tabindex="-1"></a><span class="co">#&gt;   .. ..$ bty_m1upper  : list()</span></span>
+<span id="cb2-62"><a href="#cb2-62" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-63"><a href="#cb2-63" tabindex="-1"></a><span class="co">#&gt;   .. ..$ bty_m2upper  : list()</span></span>
+<span id="cb2-64"><a href="#cb2-64" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-65"><a href="#cb2-65" tabindex="-1"></a><span class="co">#&gt;   .. ..$ bty_avg      : list()</span></span>
+<span id="cb2-66"><a href="#cb2-66" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_double&quot; &quot;collector&quot;</span></span>
+<span id="cb2-67"><a href="#cb2-67" tabindex="-1"></a><span class="co">#&gt;   .. ..$ pic_outfit   : list()</span></span>
+<span id="cb2-68"><a href="#cb2-68" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-69"><a href="#cb2-69" tabindex="-1"></a><span class="co">#&gt;   .. ..$ pic_color    : list()</span></span>
+<span id="cb2-70"><a href="#cb2-70" tabindex="-1"></a><span class="co">#&gt;   .. .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_character&quot; &quot;collector&quot;</span></span>
+<span id="cb2-71"><a href="#cb2-71" tabindex="-1"></a><span class="co">#&gt;   ..$ default: list()</span></span>
+<span id="cb2-72"><a href="#cb2-72" tabindex="-1"></a><span class="co">#&gt;   .. ..- attr(*, &quot;class&quot;)= chr [1:2] &quot;collector_guess&quot; &quot;collector&quot;</span></span>
+<span id="cb2-73"><a href="#cb2-73" tabindex="-1"></a><span class="co">#&gt;   ..$ delim  : chr &quot;,&quot;</span></span>
+<span id="cb2-74"><a href="#cb2-74" tabindex="-1"></a><span class="co">#&gt;   ..- attr(*, &quot;class&quot;)= chr &quot;col_spec&quot;</span></span>
+<span id="cb2-75"><a href="#cb2-75" tabindex="-1"></a><span class="co">#&gt;  - attr(*, &quot;problems&quot;)=&lt;externalptr&gt;</span></span></code></pre></div>
+<p>Key variables:</p>
+<ul>
+<li><code>score</code>: Average professor evaluation score (1 = very
+unsatisfactory, 5 = excellent)</li>
+<li><code>bty_avg</code>: Average beauty rating of the professor (scale
+from 1 to 10)</li>
+<li><code>age</code>: Age of the professor</li>
+<li><code>gender</code>: Gender of the professor (female/male)</li>
+<li><code>rank</code>: Academic rank (teaching/tenure
+track/tenured)</li>
+</ul>
+</div>
+<div id="descriptive-statistics" class="section level2">
+<h2>Descriptive Statistics</h2>
+<div id="average-evaluation-score" class="section level3">
+<h3>Average evaluation score</h3>
+<p>Let’s compute the 99% confidence interval for the average evaluation
+score:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">mean_ci</span>(Beauty<span class="sc">$</span>score)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; 99% CI for mean: [4.1094, 4.2401]</span></span></code></pre></div>
+<p>On average, professors receive a score of approximately 4.17 out of
+5. The 99% confidence interval indicates that we can be confident the
+population mean score falls within this range.</p>
+</div>
+<div id="average-beauty-rating" class="section level3">
+<h3>Average beauty rating</h3>
+<p>Similarly for beauty ratings:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">mean_ci</span>(Beauty<span class="sc">$</span>bty_avg)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; 99% CI for mean: [4.2342, 4.6014]</span></span></code></pre></div>
+<p>The average beauty rating is approximately 4.42 out of 10.</p>
+</div>
+</div>
+<div id="group-comparisons" class="section level2">
+<h2>Group Comparisons</h2>
+<div id="score-difference-by-gender" class="section level3">
+<h3>Score difference by gender</h3>
+<p>Is there a significant difference in evaluations between male and
+female professors?</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>score_female <span class="ot">&lt;-</span> Beauty<span class="sc">$</span>score[Beauty<span class="sc">$</span>gender <span class="sc">==</span> <span class="st">&quot;female&quot;</span>]</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>score_male <span class="ot">&lt;-</span> Beauty<span class="sc">$</span>score[Beauty<span class="sc">$</span>gender <span class="sc">==</span> <span class="st">&quot;male&quot;</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">mean_diff_ci</span>(score_male, score_female)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 99% CI for mean difference (x - y): [0.0084, 0.2747]</span></span></code></pre></div>
+<p>The confidence interval for the difference in means allows us to test
+whether male professors receive different scores than female professors.
+If the interval contains zero, the difference is not statistically
+significant at the chosen level.</p>
+</div>
+<div id="beauty-rating-by-gender" class="section level3">
+<h3>Beauty rating by gender</h3>
+<p>Let’s also compare beauty ratings:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>bty_female <span class="ot">&lt;-</span> Beauty<span class="sc">$</span>bty_avg[Beauty<span class="sc">$</span>gender <span class="sc">==</span> <span class="st">&quot;female&quot;</span>]</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>bty_male <span class="ot">&lt;-</span> Beauty<span class="sc">$</span>bty_avg[Beauty<span class="sc">$</span>gender <span class="sc">==</span> <span class="st">&quot;male&quot;</span>]</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">mean_diff_ci</span>(bty_male, bty_female)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 99% CI for mean difference (x - y): [-0.7894, -0.0435]</span></span></code></pre></div>
+</div>
+</div>
+<div id="proportions-and-categorical-comparisons" class="section level2">
+<h2>Proportions and Categorical Comparisons</h2>
+<div id="proportion-of-highly-rated-professors" class="section level3">
+<h3>Proportion of highly-rated professors</h3>
+<p>Let’s create a binary variable to identify professors with a score
+above 4:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>high_score <span class="ot">&lt;-</span> <span class="fu">sum</span>(Beauty<span class="sc">$</span>score <span class="sc">&gt;</span> <span class="dv">4</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="fu">nrow</span>(Beauty)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">prop_ci</span>(<span class="at">trials =</span> total, <span class="at">successes =</span> high_score)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 99% CI for true proportion: [0.5663, 0.6838]</span></span></code></pre></div>
+<p>Approximately 62.6% of courses receive a score above 4.</p>
+</div>
+<div id="contingency-table-beauty-and-evaluation" class="section level3">
+<h3>Contingency table: Beauty and evaluation</h3>
+<p>Let’s create categories to analyze the relationship between beauty
+and evaluation:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Create categorical variables</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>Beauty<span class="sc">$</span>high_beauty <span class="ot">&lt;-</span> Beauty<span class="sc">$</span>bty_avg <span class="sc">&gt;</span> <span class="fu">median</span>(Beauty<span class="sc">$</span>bty_avg)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>Beauty<span class="sc">$</span>high_eval <span class="ot">&lt;-</span> Beauty<span class="sc">$</span>score <span class="sc">&gt;</span> <span class="dv">4</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co"># Contingency table</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>table_data <span class="ot">&lt;-</span> <span class="fu">table</span>(Beauty<span class="sc">$</span>high_beauty, Beauty<span class="sc">$</span>high_eval)</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="fu">print</span>(table_data)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;        </span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;         FALSE TRUE</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;   FALSE   112  171</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;   TRUE     61  119</span></span></code></pre></div>
+<p>Let’s compute the odds ratio to measure the association:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Extract table cells</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>a <span class="ot">&lt;-</span> table_data[<span class="dv">2</span>, <span class="dv">2</span>]  <span class="co"># High beauty AND high evaluation</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>b <span class="ot">&lt;-</span> table_data[<span class="dv">2</span>, <span class="dv">1</span>]  <span class="co"># High beauty AND low evaluation</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>c <span class="ot">&lt;-</span> table_data[<span class="dv">1</span>, <span class="dv">2</span>]  <span class="co"># Low beauty AND high evaluation</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>d <span class="ot">&lt;-</span> table_data[<span class="dv">1</span>, <span class="dv">1</span>]  <span class="co"># Low beauty AND low evaluation</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="fu">oddsratio_ci</span>(<span class="at">a =</span> a, <span class="at">b =</span> b, <span class="at">c =</span> c, <span class="at">d =</span> d)</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; 99% CI for odds ratio: [0.7535, 2.1824]</span></span></code></pre></div>
+<p>An odds ratio greater than 1 suggests that more attractive professors
+are more likely to receive good evaluations.</p>
+</div>
+</div>
+<div id="regression-analysis" class="section level2">
+<h2>Regression Analysis</h2>
+<div id="simple-regression-beauty-and-evaluation" class="section level3">
+<h3>Simple regression: Beauty and evaluation</h3>
+<p>Let’s examine the linear relationship between beauty and evaluation
+score:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg, <span class="at">data =</span> Beauty)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.0329</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 5.083e-05</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;     Variable Estimate                CI p_value Signif</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt;  (Intercept)   3.8803 [3.6834 ; 4.0773]  0.0000    ***</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;      bty_avg   0.0666 [0.0245 ; 0.1088]  0.0001    ***</span></span></code></pre></div>
+<p>This simple regression shows the effect of beauty on evaluation
+score. The coefficient of <code>bty_avg</code> indicates how much the
+evaluation score increases on average for each additional point of
+beauty.</p>
+</div>
+<div id="multiple-regression-controlling-for-characteristics" class="section level3">
+<h3>Multiple regression: Controlling for characteristics</h3>
+<p>Let’s add control variables for a more complete analysis:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg <span class="sc">+</span> age <span class="sc">+</span> gender, <span class="at">data =</span> Beauty)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.0622</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 4.068e-07</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt;     Variable Estimate                 CI p_value Signif</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt;  (Intercept)   4.0551  [3.6222 ; 4.4879]  0.0000    ***</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;      bty_avg   0.0641  [0.0205 ; 0.1077]  0.0002    ***</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;          age  -0.0058 [-0.0128 ; 0.0012]  0.0338      *</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt;   gendermale   0.2009  [0.0669 ; 0.3349]  0.0001    ***</span></span></code></pre></div>
+<p>This regression controls for the professor’s age and gender. The
+adjusted R² tells us what proportion of the variance in score is
+explained by the model.</p>
+</div>
+<div id="full-model" class="section level3">
+<h3>Full model</h3>
+<p>Let’s include more explanatory variables:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> rank <span class="sc">+</span> cls_perc_eval <span class="sc">+</span> cls_students, </span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>               <span class="at">data =</span> Beauty)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.1016</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 9.473e-10</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;          Variable Estimate                  CI p_value Signif</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt;       (Intercept)   3.8552   [3.2635 ; 4.4468]  0.0000    ***</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;           bty_avg   0.0513   [0.0076 ; 0.0950]  0.0025     **</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;               age  -0.0076  [-0.0156 ; 0.0005]  0.0155      *</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt;        gendermale   0.2108   [0.0768 ; 0.3448]  0.0001    ***</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt;  ranktenure track  -0.2146 [-0.4201 ; -0.0091]  0.0072     **</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt;       ranktenured  -0.1509  [-0.3121 ; 0.0104]  0.0159      *</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt;     cls_perc_eval   0.0060   [0.0019 ; 0.0100]  0.0002    ***</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt;      cls_students   0.0005  [-0.0004 ; 0.0014]  0.1831</span></span></code></pre></div>
+<p>This more complex model includes:</p>
+<ul>
+<li><code>rank</code>: The professor’s academic rank</li>
+<li><code>cls_perc_eval</code>: The percentage of students who
+participated in the evaluation</li>
+<li><code>cls_students</code>: The total number of students in the
+course</li>
+</ul>
+</div>
+</div>
+<div id="subgroup-analyses" class="section level2">
+<h2>Subgroup Analyses</h2>
+<div id="effect-of-beauty-by-class-level" class="section level3">
+<h3>Effect of beauty by class level</h3>
+<p>Let’s compare the effect of beauty for lower vs upper level
+courses:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="co"># Lower level courses</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>Beauty_lower <span class="ot">&lt;-</span> Beauty[Beauty<span class="sc">$</span>cls_level <span class="sc">==</span> <span class="st">&quot;lower&quot;</span>, ]</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg, <span class="at">data =</span> Beauty_lower)</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.0462</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 0.003961</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt;     Variable Estimate                CI p_value Signif</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt;  (Intercept)   3.8845 [3.5469 ; 4.2221]  0.0000    ***</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt;      bty_avg   0.0788 [0.0085 ; 0.1490]  0.0040     **</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co"># Upper level courses</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>Beauty_upper <span class="ot">&lt;-</span> Beauty[Beauty<span class="sc">$</span>cls_level <span class="sc">==</span> <span class="st">&quot;upper&quot;</span>, ]</span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg, <span class="at">data =</span> Beauty_upper)</span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.0205</span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 0.006947</span></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a><span class="co">#&gt;     Variable Estimate                CI p_value Signif</span></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt;  (Intercept)   3.8974 [3.6520 ; 4.1427]  0.0000    ***</span></span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt;      bty_avg   0.0559 [0.0026 ; 0.1092]  0.0069     **</span></span></code></pre></div>
+</div>
+<div id="differential-effect-by-gender" class="section level3">
+<h3>Differential effect by gender</h3>
+<p>Let’s analyze whether the effect of beauty differs between male and
+female professors:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="co"># Male professors</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>Beauty_male <span class="ot">&lt;-</span> Beauty[Beauty<span class="sc">$</span>gender <span class="sc">==</span> <span class="st">&quot;male&quot;</span>, ]</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg, <span class="at">data =</span> Beauty_male)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.0933</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 2.038e-07</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt;     Variable Estimate                CI p_value Signif</span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt;  (Intercept)   3.7666 [3.5258 ; 4.0073]  0.0000    ***</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt;      bty_avg   0.1103 [0.0566 ; 0.1639]  0.0000    ***</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co"># Female professors</span></span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>Beauty_female <span class="ot">&lt;-</span> Beauty[Beauty<span class="sc">$</span>gender <span class="sc">==</span> <span class="st">&quot;female&quot;</span>, ]</span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg, <span class="at">data =</span> Beauty_female)</span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.0022</span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 0.2348</span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt;     Variable Estimate                 CI p_value Signif</span></span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt;  (Intercept)   3.9501  [3.6213 ; 4.2789]  0.0000    ***</span></span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt;      bty_avg   0.0306 [-0.0362 ; 0.0975]  0.2348</span></span></code></pre></div>
+</div>
+</div>
+<div id="custom-confidence-intervals" class="section level2">
+<h2>Custom Confidence Intervals</h2>
+<p>By default, IPAG computes 99% confidence intervals. To use a
+different level (e.g., 95%):</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">mean_ci</span>(Beauty<span class="sc">$</span>score, <span class="at">level =</span> <span class="fl">0.95</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="co">#&gt; 95% CI for mean: [4.1251, 4.2244]</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">linear_regress</span>(score <span class="sc">~</span> bty_avg <span class="sc">+</span> gender, <span class="at">data =</span> Beauty, <span class="at">level =</span> <span class="fl">0.95</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="co">#&gt; Adjusted R^2: 0.0550</span></span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt; Overall F-test p-value: 8.177e-07</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt;     Variable Estimate                CI p_value Signif</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt;  (Intercept)   3.7473 [3.5810 ; 3.9137]  0.0000    ***</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt;      bty_avg   0.0742 [0.0422 ; 0.1061]  0.0000    ***</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt;   gendermale   0.1724 [0.0737 ; 0.2711]  0.0007    ***</span></span></code></pre></div>
+</div>
+<div id="complementary-visualizations" class="section level2">
+<h2>Complementary Visualizations</h2>
+<p>While IPAG focuses on statistical inference, it’s useful to visualize
+the data:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="co"># Scatter plot</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="fu">plot</span>(Beauty<span class="sc">$</span>bty_avg, Beauty<span class="sc">$</span>score,</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Average beauty rating&quot;</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Evaluation score&quot;</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Relationship between beauty and evaluation&quot;</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>     <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">rgb</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.3</span>))</span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co"># Add regression line</span></span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(score <span class="sc">~</span> bty_avg, <span class="at">data =</span> Beauty), <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="co"># Score comparison by gender</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="fu">boxplot</span>(score <span class="sc">~</span> gender, <span class="at">data =</span> Beauty,</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Gender&quot;</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Evaluation score&quot;</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">&quot;Distribution of scores by gender&quot;</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;pink&quot;</span>, <span class="st">&quot;lightblue&quot;</span>))</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="interpretation-and-conclusions" class="section level2">
+<h2>Interpretation and Conclusions</h2>
+<p>This analysis illustrates several important findings:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Beauty effect</strong>: There is a positive relationship
+between instructors’ physical attractiveness and their evaluation
+scores, even after controlling for other variables.</p></li>
+<li><p><strong>Control variables</strong>: Age, gender, and academic
+rank also play a role in evaluations.</p></li>
+<li><p><strong>Robustness</strong>: Wide confidence intervals (99%) give
+us a conservative view of uncertainty around our estimates.</p></li>
+<li><p><strong>Heterogeneity</strong>: The effect of beauty may vary
+across analyzed subgroups.</p></li>
+</ol>
+</div>
+<div id="ipag-package-design-principles" class="section level2">
+<h2>IPAG Package Design Principles</h2>
+<p>The IPAG package follows several design principles:</p>
+<ul>
+<li><p><strong>Transparency</strong>: All functions rely on
+well-established R functions (<code>t.test()</code>,
+<code>binom.test()</code>, <code>lm()</code>,
+<code>fisher.test()</code>).</p></li>
+<li><p><strong>Consistency</strong>: Uniform naming convention and clear
+display methods.</p></li>
+<li><p><strong>Readability</strong>: Interpretable results without
+requiring deep knowledge of R object structures.</p></li>
+<li><p><strong>Pedagogical use</strong>: Designed for teaching and
+applications where clarity takes precedence over extensibility.</p></li>
+</ul>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Hamermesh, D. S., &amp; Parker, A. (2005). Beauty in the classroom:
+Instructors’ pulchritude and putative pedagogical productivity.
+<em>Economics of Education Review</em>, 24(4), 369–376. <a href="https://doi.org/10.1016/j.econedurev.2004.07.013" class="uri">https://doi.org/10.1016/j.econedurev.2004.07.013</a></p>
+</div>
+<div id="going-further" class="section level2">
+<h2>Going Further</h2>
+<p>For more information about the IPAG package:</p>
+<ul>
+<li>Function documentation: <code>?mean_ci</code>,
+<code>?linear_regress</code>, etc.</li>
+<li>Other available datasets: <code>data(package = &quot;IPAG&quot;)</code></li>
+<li>Source code: <a href="https://github.com/gpiaser/IPAG" class="uri">https://github.com/gpiaser/IPAG</a></li>
+</ul>
+<hr />
+<p>This vignette was created with IPAG package version 0.1.0.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
